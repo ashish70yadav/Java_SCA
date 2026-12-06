@@ -8,10 +8,10 @@ class Student{
     private String name;
     private double per;
 
-    public Student(int roll, String name, double per) {
+    public Student(int roll, double per, String name) {
         this.roll = roll;
-        this.name = name;
         this.per = per;
+        this.name = name;
     }
 
     public int getRoll() {
@@ -20,27 +20,23 @@ class Student{
 
     @Override
     public String toString() {
-        return "Student:roll=" + roll + ", name=" + name + ", per=" + per ;
+        return "Student:roll= " + roll + ", name='" + name  +", per=" + per ;
     }
-
-    
 }
 public class Example6 {
     static void main(String[] args) {
         Map<Integer,Student> students = new TreeMap<>();
-        Student s1 = new Student(45, "Ashish", 78.96);
-        Student s2 = new Student(36, "Mahesh", 90.96);
-        Student s3 = new Student(39, "Ramesh", 88.06);
-        Student s4 = new Student(4, "Vikram", 77.63);
-
+        Student s1 = new Student(10,86.7,"Ashish");
+        Student s2 = new Student(5,56.7,"Mahesh");
+        Student s3 = new Student(15,96.7,"Raju");
+        Student s4 = new Student(3,87.6,"Vikram");
         students.put(s1.getRoll(), s1);
         students.put(s2.getRoll(), s2);
         students.put(s3.getRoll(), s3);
         students.put(s4.getRoll(), s4);
 
-        for(Map.Entry<Integer,Student> entry:students.entrySet()){
-            System.out.println("Roll: "+entry.getKey()+" \tStudent: "+entry.getValue());
+        for(Map.Entry<Integer,Student> entry: students.entrySet()){
+            System.out.println("Rpll: "+ entry.getKey()+" Student: "+entry.getValue());
         }
-
     }
 }
