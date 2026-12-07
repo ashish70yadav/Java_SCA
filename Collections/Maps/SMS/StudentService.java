@@ -1,9 +1,6 @@
 package Collections.Maps.SMS;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class StudentService {
     private List<Student> stList;
@@ -34,5 +31,59 @@ public class StudentService {
         stMap.remove(roll);
         stList.remove(s);
         System.out.println("Student Remove Successfully.");
+    }
+    public void viewAllStudents(){
+        if(stMap.isEmpty()){
+            System.out.println("Record Not Found! ");
+            return;
+        }
+        for(Student s : stList){
+            System.out.println(s);
+        }
+    }
+    public void searchStudentById(int roll){
+        Student s = stMap.get(roll);
+        if(s==null){
+            System.out.println("Roll no Not Found!");
+            return ;
+        }
+        System.out.println(s);
+    }
+    public void enrollStudentInCourse(int roll, String course){
+        Student s = stMap.get(roll);
+        if(s==null){
+            System.out.println("Roll no Not Found!");
+            return ;
+        }
+        if(s.enrollCourses(course)){
+            System.out.println("Student "+roll+" successfully enrolled in course "+course);
+        } else {
+            System.out.println("Student "+roll+" already enrolled in course "+course);
+        }
+    }
+    public void dropCourse(int roll, String course){
+        Student s = stMap.get(roll);
+        if(s==null){
+            System.out.println("Roll no Not Found!");
+            return ;
+        }
+        if(s.removeCourses(course)){
+            System.out.println("Course "+course+" successfully removed from "+roll);
+        } else {
+            System.out.println("Student "+roll+" not enrolled in course "+course);
+        }
+    }
+    public void getCourses(int roll){
+        Student s = stMap.get(roll);
+        if(s==null){
+            System.out.println("Roll no Not Found!");
+            return ;
+        }
+        Set<String> courseNames = s.getCourseNames();
+        if (courseNames.isEmpty()){
+            System.out.println("Student "+roll+" not enrolled in any courses yet! ");
+        }else {
+            System.out.println(courseNames);
+        }
     }
 }

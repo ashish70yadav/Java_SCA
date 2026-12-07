@@ -14,7 +14,7 @@ public class Student {
         this.courseNames = new TreeSet<>();
     }
 
-    public boolean enrollCourses(String course){
+     public boolean enrollCourses(String course){
         return courseNames.add(course);
     }
 
